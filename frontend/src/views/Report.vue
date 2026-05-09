@@ -9,21 +9,19 @@
     </section>
 
     <section class="metrics-grid">
-      <a-card v-for="metric in metrics" :key="metric.title" :bordered="false" class="metric-card glass">
-        <div class="metric-top">
-          <div class="metric-icon" :style="{ backgroundColor: metric.bg }">
-            <component :is="metric.icon" :style="{ color: metric.color }" />
-          </div>
-          <a-tag size="small" :color="metric.tagColor">{{ metric.tag }}</a-tag>
-        </div>
-        <div class="metric-body">
-          <span class="metric-label">{{ metric.title }}</span>
-          <div class="metric-value">
-            <a-statistic :value="metric.value" :precision="metric.precision" animation />
-            <span v-if="metric.suffix" class="metric-suffix">{{ metric.suffix }}</span>
-          </div>
-        </div>
-      </a-card>
+      <MetricCard
+        v-for="metric in metrics"
+        :key="metric.title"
+        :title="metric.title"
+        :value="metric.value"
+        :precision="metric.precision"
+        :suffix="metric.suffix"
+        :icon="metric.icon"
+        :icon-color="metric.color"
+        :icon-bg="metric.bg"
+        :tag-text="metric.tag"
+        :tag-color="metric.tagColor"
+      />
     </section>
 
     <section class="report-content">
@@ -68,6 +66,7 @@
 
 <script setup lang="ts">
 import { IconArrowRise, IconUserGroup, IconSafe } from '@arco-design/web-vue/es/icon'
+import MetricCard from '@/components/MetricCard.vue'
 
 const metrics = [
   {
@@ -142,52 +141,6 @@ const timeline = [
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
-}
-
-.metric-card {
-  padding: 20px;
-  border-radius: 20px;
-}
-
-.metric-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.metric-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.metric-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.metric-value {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-:deep(.arco-statistic-value) {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-strong);
-}
-
-.metric-suffix {
-  color: var(--text-muted);
-  font-weight: 600;
 }
 
 .report-content {

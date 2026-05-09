@@ -22,21 +22,19 @@
     </section>
 
     <section class="stats-grid">
-      <a-card v-for="stat in stats" :key="stat.title" :bordered="false" class="stat-card glass">
-        <div class="stat-header">
-          <div class="stat-icon" :style="{ backgroundColor: stat.bg }">
-            <component :is="stat.icon" :style="{ color: stat.color }" />
-          </div>
-          <a-tag size="small" color="green">+12.5%</a-tag>
-        </div>
-        <div class="stat-body">
-          <span class="stat-label">{{ stat.title }}</span>
-          <div class="stat-value">
-            <a-statistic :value="stat.value" :precision="stat.precision" animation />
-            <span v-if="stat.suffix" class="stat-suffix">{{ stat.suffix }}</span>
-          </div>
-        </div>
-      </a-card>
+      <MetricCard
+        v-for="stat in stats"
+        :key="stat.title"
+        :title="stat.title"
+        :value="stat.value"
+        :precision="stat.precision"
+        :suffix="stat.suffix"
+        :icon="stat.icon"
+        :icon-color="stat.color"
+        :icon-bg="stat.bg"
+        :tag-text="stat.tag"
+        :tag-color="stat.tagColor"
+      />
     </section>
 
     <section class="content-grid">
@@ -82,11 +80,12 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { IconUser, IconEye, IconFire, IconCheckCircle, IconThunderbolt } from '@arco-design/web-vue/es/icon'
+import MetricCard from '@/components/MetricCard.vue'
 
 const stats = [
-  { title: '活跃用户', value: 1280, precision: 0, icon: IconUser, color: '#6366f1', bg: '#eef2ff' },
-  { title: '访问次数', value: 8848, precision: 0, icon: IconEye, color: '#0ea5e9', bg: '#e0f2fe' },
-  { title: '活跃度', value: 98.5, precision: 1, suffix: '%', icon: IconFire, color: '#f59e0b', bg: '#fef3c7' },
+  { title: '活跃用户', value: 1280, precision: 0, icon: IconUser, color: '#6366f1', bg: '#eef2ff', tag: '+12.5%', tagColor: 'green' },
+  { title: '访问次数', value: 8848, precision: 0, icon: IconEye, color: '#0ea5e9', bg: '#e0f2fe', tag: '+12.5%', tagColor: 'green' },
+  { title: '活跃度', value: 98.5, precision: 1, suffix: '%', icon: IconFire, color: '#f59e0b', bg: '#fef3c7', tag: '+12.5%', tagColor: 'green' },
 ]
 
 const timeRange = ref('7d')
@@ -114,7 +113,7 @@ const bars = computed(() => {
 
 const timeline = computed(() => {
   const now = new Date('2026-02-05T13:11:22') // 使用用户指定的时间基准
-  
+
   if (timeRange.value === '24h') {
     // 过去 24 小时，每 4 小时一个点
     return [0, 4, 8, 12, 16, 20].map(h => {
@@ -203,52 +202,6 @@ const activities = [
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
-}
-
-.stat-card {
-  border-radius: 20px;
-  padding: 6px;
-}
-
-.stat-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.stat-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.stat-value {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-:deep(.arco-statistic-value) {
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--text-strong);
-}
-
-.stat-suffix {
-  color: var(--text-muted);
-  font-weight: 600;
 }
 
 .content-grid {
